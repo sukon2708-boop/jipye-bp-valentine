@@ -210,6 +210,42 @@ p{
   text-decoration: none;
 }
 
+/* ===============================
+   FIX BUTTON SIZE ON MOBILE
+   =============================== */
+@media (max-width: 480px) {
+  .btn-row {
+    flex-direction: row;      /* ✅ ซ้าย–ขวา */
+    justify-content: center;
+    flex-wrap: wrap;          /* กันล้น */
+  }
+}
+
+
+
+  .btn,
+  .btn.secondary {
+    width: 100%;                  /* ไม่เกินการ์ด */
+    max-width: 260px;             /* กันใหญ่เกิน */
+    font-size: 14px;              /* ลดตัวหนังสือ */
+    padding: 10px 14px;           /* ลดความสูง */
+    border-radius: 18px;
+  }
+
+@media (max-width: 360px) {
+  .btn {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+}
+.btn-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 
 .btn:hover{
   background: linear-gradient(135deg,#c1121f,#9b0d18);
@@ -661,6 +697,14 @@ p{
   justify-content:center;
 }
 
+@media (max-width: 720px){
+  .music-controls{
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
 
 .music-controls{
   display:flex;
@@ -733,12 +777,11 @@ p{
     align-items: stretch;
   }
 
-  .btn{
-    width: 100%;
-    max-width: 420px;
-    margin-inline: auto;
-    padding: 12px 18px;
-  }
+.modal .btn{
+  width: 100%;
+  max-width: 420px;
+}
+
 
   /* เมนูไม่แน่น */
   .menu-grid{
@@ -911,10 +954,14 @@ p{
 
 /* ✅ มือถือ: กันรูปของขวัญสูงเกินจอ + ไม่ล้นการ์ด */
 @media (max-width: 720px){
-  .media-card{
-    width: 100%;
-    max-width: 520px;
-    padding: 14px 14px 8px;
+  .modal .row{
+    flex-direction: column; /* modal ยังบน–ล่าง */
+  }
+
+  .music-controls{
+    flex-direction: row;    /* 🎯 เพลงซ้าย–ขวา */
+    justify-content: center;
+    flex-wrap: wrap;
   }
 
   .gift-stage{ min-height: 200px; }
@@ -941,10 +988,11 @@ p{
 
 .btn-row{
   display: flex;
-  justify-content: center;   /* จัดกลาง */
-  gap: 10px;
-  margin-top: 14px;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;  /* ถ้าไม่พอ ค่อยขึ้นบรรทัด */
 }
+
 
 /* ขนาดปุ่มใหม่ */
 .btn-row .btn{
@@ -1132,7 +1180,7 @@ p{
 
 
 .imgxxx{
-  max-width: 40%;
+  max-width: 100%;
   height: auto;
   display: block;
   margin: 18px auto;
